@@ -24,6 +24,13 @@ function ContactFallback({ className = "" }: { className?: string }) {
 export default function Header() {
   const pathname = usePathname();
   const [overHero, setOverHero] = useState(pathname === "/");
+  // ScrollVideoHero only renders its dark, scroll-scrubbed video on desktop
+  // with motion allowed. On phones and with reduced motion it shows the
+  // static/reduced fallback instead, which is light — so the header can't
+  // use its transparent-over-dark-hero treatment there, even while #hero
+  // is on screen. Mirrors the same breakpoint/media-query ScrollVideoHero
+  // itself uses to pick that fallback.
+  const [isFallbackHero, setIsFallbackHero] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [menuEntered, setMenuEntered] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -58,6 +65,19 @@ export default function Header() {
     observer.observe(hero);
     return () => observer.disconnect();
   }, [pathname]);
+
+  useEffect(() => {
+    const reduceMq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const mobileMq = window.matchMedia("(max-width: 767px)");
+    const update = () => setIsFallbackHero(reduceMq.matches || mobileMq.matches);
+    update();
+    reduceMq.addEventListener("change", update);
+    mobileMq.addEventListener("change", update);
+    return () => {
+      reduceMq.removeEventListener("change", update);
+      mobileMq.removeEventListener("change", update);
+    };
+  }, []);
 
   // Close the mobile menu on route change.
   useEffect(() => {
@@ -107,7 +127,7 @@ export default function Header() {
     };
   }, []);
 
-  const solid = !overHero;
+  const solid = !overHero || isFallbackHero;
 
   return (
     <>

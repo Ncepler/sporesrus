@@ -180,7 +180,7 @@ export default function ScrollVideoHero({
   }
 
   return (
-    <section id="hero" ref={wrapperRef} className="relative h-[400vh] bg-canvas">
+    <section id="hero" ref={wrapperRef} className="relative -mt-20 h-[400vh] bg-canvas">
       <div className="sticky top-0 h-screen w-full overflow-hidden">
         <video
           ref={videoRef}

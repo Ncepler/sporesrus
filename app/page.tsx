@@ -47,7 +47,14 @@ export default function HomePage() {
         ctas={
           <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
             <CallButton size="lg" showNumber />
-            <Button href="/mold-remediation" variant="quiet">
+            {/* Tracks the same animated white→ink color as the headline/paragraph
+                (which inherit it from copyColRef) instead of the quiet variant's
+                hardcoded dark ink, which read as dark-on-dark over the video. */}
+            <Button
+              href="/mold-remediation"
+              variant="quiet"
+              className="!text-inherit !decoration-current hover:!text-accent hover:!decoration-accent"
+            >
               Learn Our Process
             </Button>
           </div>

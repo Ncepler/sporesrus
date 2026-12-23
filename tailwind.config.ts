@@ -1,13 +1,27 @@
 import type { Config } from "tailwindcss";
 
+// Tailwind can only generate a working `/NN` opacity modifier (e.g. `from-ink/55`)
+// when a color resolves through an rgb()/<alpha-value> channel triple — a plain
+// `var(--hex)` string silently drops the modifier. These three tokens are the
+// ones used with an opacity modifier anywhere in the codebase, so they get a
+// companion `--x-rgb` channel triple (see globals.css) and fall back to the
+// plain hex variable when no opacity is requested, to keep every existing
+// non-opacity usage (borders, text, SVG strokes, etc.) unchanged.
+function withOpacity(hexVar: string, rgbVar: string): string {
+  // Tailwind's own color-value type doesn't include the function form its
+  // runtime actually accepts, so this is cast at the call site below.
+  return (({ opacityValue }: { opacityValue?: string }) =>
+    opacityValue === undefined ? `var(${hexVar})` : `rgb(var(${rgbVar}) / ${opacityValue})`) as unknown as string;
+}
+
 const config: Config = {
   content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./lib/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        canvas: "var(--canvas)",
+        canvas: withOpacity("--canvas", "--canvas-rgb"),
         "canvas-deep": "var(--canvas-deep)",
-        ink: "var(--ink)",
+        ink: withOpacity("--ink", "--ink-rgb"),
         "ink-soft": "var(--ink-soft)",
         line: "var(--line)",
         accent: {
@@ -15,7 +29,7 @@ const config: Config = {
           hover: "var(--accent-hover)",
         },
         spore: "var(--spore)",
-        "on-accent": "var(--on-accent)",
+        "on-accent": withOpacity("--on-accent", "--on-accent-rgb"),
       },
       fontFamily: {
         display: ["var(--font-display)", "sans-serif"],
