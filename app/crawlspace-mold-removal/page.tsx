@@ -4,6 +4,7 @@ import ScrollReveal from "@/components/ui/ScrollReveal";
 import FaqAccordion, { type FaqEntry } from "@/components/ui/FaqAccordion";
 import JobTypeGrid from "@/components/ui/JobTypeGrid";
 import SpacePhoto from "@/components/ui/SpacePhoto";
+import SpaceContextHouse from "@/components/ui/SpaceContextHouse";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
 
 export const metadata: Metadata = {
@@ -128,6 +129,13 @@ export default function CrawlspaceMoldRemovalPage() {
           ground moisture from building up underneath the house, and making sure whatever
           ventilation or vapor barrier is already in place is actually doing its job.
         </p>
+      </ScrollReveal>
+
+      <ScrollReveal className="mt-20 border-t border-line pt-14">
+        <h2 className="font-display text-h2 font-semibold text-ink">Where This Fits in the House</h2>
+        <div className="mt-8">
+          <SpaceContextHouse initialZoneId="crawlspace-mold-removal" />
+        </div>
       </ScrollReveal>
 
       <ScrollReveal className="mt-20">

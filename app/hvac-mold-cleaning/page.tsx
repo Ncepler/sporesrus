@@ -4,6 +4,7 @@ import ScrollReveal from "@/components/ui/ScrollReveal";
 import FaqAccordion, { type FaqEntry } from "@/components/ui/FaqAccordion";
 import JobTypeGrid from "@/components/ui/JobTypeGrid";
 import SpacePhoto from "@/components/ui/SpacePhoto";
+import SpaceContextHouse from "@/components/ui/SpaceContextHouse";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
 
 export const metadata: Metadata = {
@@ -143,6 +144,13 @@ export default function HvacMoldCleaningPage() {
         <h2 className="font-display text-h2 font-semibold text-ink">Common Questions</h2>
         <div className="mt-6">
           <FaqAccordion items={FAQ_ITEMS} />
+        </div>
+      </ScrollReveal>
+
+      <ScrollReveal className="mt-20 border-t border-line pt-14">
+        <h2 className="font-display text-h2 font-semibold text-ink">Where This Fits in the House</h2>
+        <div className="mt-8">
+          <SpaceContextHouse initialZoneId="hvac-mold-cleaning" />
         </div>
       </ScrollReveal>
 
