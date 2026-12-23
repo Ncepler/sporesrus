@@ -120,28 +120,40 @@ export default function Header() {
 
       <header
         className={`fixed inset-x-0 top-0 z-50 h-20 transition-colors duration-200 ${
-          solid ? "nav-material border-b border-line" : "border-b border-transparent bg-transparent"
+          solid
+            ? "nav-material border-b border-line"
+            : "border-b border-transparent bg-gradient-to-b from-ink/55 via-ink/15 to-transparent"
         }`}
       >
-        <div className="container-page flex h-full items-center justify-between">
-          <Link href="/" className="press-scale font-display text-h3 font-semibold tracking-tight text-ink">
+        <div className="container-page flex h-full items-center gap-8">
+          <Link
+            href="/"
+            className={`press-scale shrink-0 font-display text-h3 font-semibold tracking-tight transition-colors duration-200 ${
+              solid ? "text-ink" : "text-white"
+            }`}
+          >
             {SITE_NAME}
           </Link>
 
-          <nav aria-label="Primary" className="hidden items-center gap-8 lg:flex">
+          <nav
+            aria-label="Primary"
+            className="hidden flex-1 items-center justify-center gap-8 lg:flex xl:gap-10"
+          >
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-body text-ink-soft transition-colors duration-150 hover:text-ink"
+                className={`whitespace-nowrap text-body transition-colors duration-200 ${
+                  solid ? "text-ink-soft hover:text-ink" : "text-white/85 hover:text-white"
+                }`}
               >
-                {link.label}
+                {link.shortLabel}
               </Link>
             ))}
           </nav>
 
-          <div className="hidden lg:block">
-            {PHONE_SET ? <CallButton compact size="sm" showNumber /> : <ContactFallback />}
+          <div className="hidden shrink-0 lg:block">
+            {PHONE_SET ? <CallButton iconOnly showNumber size="sm" /> : <ContactFallback />}
           </div>
 
           <button
@@ -150,7 +162,9 @@ export default function Header() {
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             onClick={openMenu}
-            className="press-scale flex h-11 w-11 items-center justify-center rounded-full lg:hidden"
+            className={`press-scale flex h-11 w-11 items-center justify-center rounded-full transition-colors duration-200 lg:hidden ${
+              solid ? "text-ink" : "text-white"
+            }`}
             aria-label="Open menu"
           >
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden>

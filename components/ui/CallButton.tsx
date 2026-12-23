@@ -9,6 +9,8 @@ type CallButtonProps = {
   compact?: boolean;
   /** Show the formatted number next to the label when there's room. */
   showNumber?: boolean;
+  /** Phone icon + number only, no label text — for the crowded desktop header. */
+  iconOnly?: boolean;
   size?: "sm" | "md" | "lg";
   className?: string;
 };
@@ -22,6 +24,7 @@ export default function CallButton({
   compactLabel = "Call to Schedule",
   compact = false,
   showNumber = false,
+  iconOnly = false,
   size = "md",
   className = "",
 }: CallButtonProps) {
@@ -33,6 +36,7 @@ export default function CallButton({
   return (
     <a
       href={PHONE_TEL!}
+      aria-label={iconOnly ? "Call SporesRUs" : undefined}
       className={`tap-target-44 press-scale hover-darken inline-flex items-center justify-center gap-2.5 rounded-full bg-accent font-semibold text-on-accent transition-colors duration-150 ${sizing} ${className}`}
     >
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden className="shrink-0">
@@ -41,14 +45,15 @@ export default function CallButton({
           fill="currentColor"
         />
       </svg>
-      {compact ? (
-        <span>{compactLabel}</span>
-      ) : (
-        <>
-          <span className="hidden sm:inline">{label}</span>
-          <span className="sm:hidden">{compactLabel}</span>
-        </>
-      )}
+      {!iconOnly &&
+        (compact ? (
+          <span>{compactLabel}</span>
+        ) : (
+          <>
+            <span className="hidden sm:inline">{label}</span>
+            <span className="sm:hidden">{compactLabel}</span>
+          </>
+        ))}
       {showNumber && <span className="tabular-nums opacity-90">{PHONE_DISPLAY}</span>}
     </a>
   );

@@ -29,10 +29,10 @@ export default function HomePage() {
         posterSrc="/videos/spores-hero-poster.jpg"
         fallbackImageSrc="/hero-home2.jpg"
         fallbackImageAlt="A clean, sunlit, finished basement living space after mold remediation — bright walls, warm morning light through a window, no visible damage"
-        trustLines={COMMITMENTS}
         headline={
-          <h1 className="font-display text-h1 font-semibold">
-            <span className="block">Mold Doesn&apos;t Belong Here.</span>
+          <h1 className="font-display text-h2 font-semibold">
+            <span className="block">Mold Doesn&apos;t</span>
+            <span className="block">Belong Here.</span>
             <span className="block">Let&apos;s Fix That.</span>
           </h1>
         }

@@ -20,12 +20,15 @@ export const SERVICE_AREAS = [
   { region: "Connecticut", areas: [] as string[], note: "Statewide coverage." },
 ];
 
+// `shortLabel` is for the desktop header only, where five full labels plus
+// the call button crush together below ~1500px. Mobile menu and footer
+// always use the full `label`.
 export const NAV_LINKS = [
-  { href: "/mold-remediation", label: "Mold Remediation" },
-  { href: "/mold-inspection-testing", label: "Inspection & Testing" },
-  { href: "/mold-and-your-health", label: "Mold & Your Health" },
-  { href: "/service-areas", label: "Service Areas" },
-  { href: "/faq", label: "FAQ" },
+  { href: "/mold-remediation", label: "Mold Remediation", shortLabel: "Remediation" },
+  { href: "/mold-inspection-testing", label: "Inspection & Testing", shortLabel: "Inspection" },
+  { href: "/mold-and-your-health", label: "Mold & Your Health", shortLabel: "Health" },
+  { href: "/service-areas", label: "Service Areas", shortLabel: "Service Areas" },
+  { href: "/faq", label: "FAQ", shortLabel: "FAQ" },
 ] as const;
 
 export const FOOTER_SERVICE_LINKS = [

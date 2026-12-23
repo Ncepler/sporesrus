@@ -13,7 +13,6 @@ type ScrollVideoHeroProps = {
   headline: ReactNode;
   paragraph: ReactNode;
   ctas: ReactNode;
-  trustLines: string[];
 };
 
 type Mode = "static" | "video" | "reduced";
@@ -21,25 +20,32 @@ type Mode = "static" | "video" | "reduced";
 const SCRUB_END = 0.9; // progress 0–0.9 maps to video time 0–duration; 0.9–1 holds the final frame.
 const EASE = 0.12; // lerp factor for the eased progress value.
 
-/** Opacity for a copy band that's visible across one or two progress windows, with a soft fade at each edge. */
-function bandOpacity(p: number, windows: [number, number][], fade = 0.06) {
-  let opacity = 0;
-  for (const [start, end] of windows) {
-    let o = 0;
-    if (p < start - fade) o = 0;
-    else if (p < start) o = (p - (start - fade)) / fade;
-    else if (p <= end) o = 1;
-    else if (p < end + fade) o = 1 - (p - end) / fade;
-    else o = 0;
-    opacity = Math.max(opacity, o);
-  }
-  return opacity;
+// The room turns bright over the back half of the scrub. The copy inks in
+// first, while the left-side veil is still fully dark behind it (so the
+// white-to-ink crossfade never sits as gray-on-pale-wall); only once the
+// text is solid ink does the veil itself clear, uncovering the bright room.
+const INK_START = 0.68;
+const INK_END = 0.82;
+const VEIL_START = 0.82;
+const VEIL_END = 0.96;
+
+function clamp01(n: number) {
+  return Math.min(1, Math.max(0, n));
 }
 
-function applyBand(el: HTMLElement | null, opacity: number) {
+/** Crossfades the copy from white (on the dark basement) to ink (on the bright finished room). */
+function applyInk(el: HTMLElement | null, p: number) {
   if (!el) return;
-  el.style.opacity = String(opacity);
-  el.style.transform = `translateY(${(1 - opacity) * 16}px)`;
+  const t = clamp01((p - INK_START) / (INK_END - INK_START));
+  el.style.color = `color-mix(in srgb, var(--ink) ${t * 100}%, white)`;
+  el.style.textShadow = `0 1px 8px rgba(0,0,0,${0.5 * (1 - t)})`;
+}
+
+/** Fades the left-side dark veil out only after the copy has already finished inking in. */
+function applyVeil(el: HTMLElement | null, p: number) {
+  if (!el) return;
+  const t = clamp01((p - VEIL_START) / (VEIL_END - VEIL_START));
+  el.style.opacity = String(1 - t);
 }
 
 export default function ScrollVideoHero({
@@ -50,7 +56,6 @@ export default function ScrollVideoHero({
   headline,
   paragraph,
   ctas,
-  trustLines,
 }: ScrollVideoHeroProps) {
   const [mode, setMode] = useState<Mode>("static");
   const wrapperRef = useRef<HTMLDivElement>(null);
@@ -58,7 +63,8 @@ export default function ScrollVideoHero({
   const headlineRef = useRef<HTMLDivElement>(null);
   const paragraphRef = useRef<HTMLDivElement>(null);
   const ctasRef = useRef<HTMLDivElement>(null);
-  const trustRef = useRef<HTMLDivElement>(null);
+  const copyColRef = useRef<HTMLDivElement>(null);
+  const veilRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef(0);
 
   // Decide static / video / reduced-motion once on mount (and on breakpoint
@@ -106,10 +112,10 @@ export default function ScrollVideoHero({
         video.currentTime = videoProgress * video.duration;
       }
 
-      applyBand(headlineRef.current, bandOpacity(next, [[0, 0.25], [0.8, 1]]));
-      applyBand(paragraphRef.current, bandOpacity(next, [[0.45, 0.7], [0.8, 1]]));
-      applyBand(ctasRef.current, bandOpacity(next, [[0.8, 1]]));
-      applyBand(trustRef.current, bandOpacity(next, [[0.8, 1]]));
+      // Headline, paragraph and CTA are all on from the first frame and stay —
+      // only their color crosses from white to ink as the room brightens.
+      applyInk(copyColRef.current, next);
+      applyVeil(veilRef.current, next);
 
       rafId = requestAnimationFrame(tick);
     };
@@ -133,18 +139,11 @@ export default function ScrollVideoHero({
       <section id="hero" className="relative overflow-hidden bg-canvas">
         <div className="relative h-[70vh] min-h-[560px] w-full">
           <Image src={posterSrc} alt={fallbackImageAlt} fill priority sizes="100vw" className="object-cover" />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/20 to-transparent" />
-          <div className="relative z-10 flex h-full flex-col justify-end px-[clamp(1.25rem,4vw,3rem)] pb-16 lg:pb-24">
-            <div className="text-white">{headline}</div>
-            <div className="mt-6 text-white/85">{paragraph}</div>
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink/75 via-ink/35 to-transparent" />
+          <div className="relative z-10 flex h-full max-w-[40%] min-w-[280px] flex-col justify-end px-[clamp(1.25rem,4vw,3rem)] pb-16 lg:pb-24">
+            <div className="text-white [text-shadow:0_2px_12px_rgba(0,0,0,0.55)]">{headline}</div>
+            <div className="mt-6 text-white/90 [text-shadow:0_1px_8px_rgba(0,0,0,0.5)]">{paragraph}</div>
             <div className="mt-8">{ctas}</div>
-            <ul className="mt-10 flex flex-col gap-2 text-white/85 sm:flex-row sm:gap-8">
-              {trustLines.map((line) => (
-                <li key={line} className="measure text-body text-white/85">
-                  {line}
-                </li>
-              ))}
-            </ul>
           </div>
         </div>
       </section>
@@ -193,36 +192,26 @@ export default function ScrollVideoHero({
           onLoadedMetadata={primeForIOS}
           className="absolute inset-0 h-full w-full object-cover"
         />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/15 to-transparent" />
-        <div className="relative z-10 flex h-full flex-col justify-end px-[clamp(1.25rem,4vw,3rem)] pb-16 lg:pb-24">
-          <div
-            ref={headlineRef}
-            className="text-white [text-shadow:0_2px_12px_rgba(0,0,0,0.55)]"
-            style={{ opacity: 0, transform: "translateY(16px)" }}
-          >
-            {headline}
-          </div>
-          <div
-            ref={paragraphRef}
-            className="mt-6 text-white/85 [text-shadow:0_1px_8px_rgba(0,0,0,0.5)]"
-            style={{ opacity: 0, transform: "translateY(16px)" }}
-          >
+        {/* Dark veil on the left only, flat across the whole copy column so the white→ink
+            crossfade never sits as gray-on-pale-wall, then fading out once the text is ink. */}
+        <div
+          ref={veilRef}
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(to right, rgba(13,27,24,0.72) 0%, rgba(13,27,24,0.72) 42%, transparent 72%)",
+          }}
+        />
+        <div
+          ref={copyColRef}
+          className="relative z-10 flex h-full max-w-[40%] min-w-[300px] flex-col justify-end px-[clamp(1.25rem,4vw,3rem)] pb-16 text-white lg:pb-24"
+        >
+          <div ref={headlineRef}>{headline}</div>
+          <div ref={paragraphRef} className="mt-6 opacity-90">
             {paragraph}
           </div>
-          <div ref={ctasRef} className="mt-8" style={{ opacity: 0, transform: "translateY(16px)" }}>
+          <div ref={ctasRef} className="mt-8">
             {ctas}
-          </div>
-          <div ref={trustRef} style={{ opacity: 0, transform: "translateY(16px)" }}>
-            <ul className="mt-10 flex flex-col gap-2 sm:flex-row sm:gap-8">
-              {trustLines.map((line) => (
-                <li
-                  key={line}
-                  className="measure text-body text-white/85 [text-shadow:0_1px_8px_rgba(0,0,0,0.5)]"
-                >
-                  {line}
-                </li>
-              ))}
-            </ul>
           </div>
         </div>
       </div>
