@@ -58,7 +58,12 @@ function DotField({
     .sort((a, b) => distanceToIntake(a) - distanceToIntake(b));
 
   return (
-    <svg viewBox={`0 0 ${STAGE_VIEWBOX.w} ${STAGE_VIEWBOX.h}`} className="h-full w-full" aria-hidden>
+    <svg
+      viewBox={`0 0 ${STAGE_VIEWBOX.w} ${STAGE_VIEWBOX.h}`}
+      preserveAspectRatio="xMidYMid slice"
+      className="h-full w-full"
+      aria-hidden
+    >
       <rect
         x={cluster.x}
         y={cluster.y}
@@ -133,6 +138,11 @@ function DotField({
 }
 
 const STEP_STATE_LABEL = ["Field mapped", "Sealed", "Thinning", "Cleared"];
+
+/** Background brightens toward "Verify" — the room goes empty and the page
+    goes fully bright, reinforcing "resolved" rather than looking merely
+    unchanged. */
+const STAGE_BG = ["var(--canvas-deep)", "var(--canvas-deep)", "var(--canvas-deep)", "var(--canvas)"];
 
 /** Small static preview used by the reduced-motion fallback and the static (non-scroll) page reuse. */
 function StaticStepFrame({ step, dots }: { step: number; dots: SporeDot[] }) {
@@ -228,49 +238,61 @@ export default function FourSteps({ variant = "scroll" }: FourStepsProps) {
           }}
           className="absolute inset-x-0"
           style={{ top: `${i * 25}%`, height: "25%" }}
-        >
-          {/* Mobile step text scrolls in-flow beneath the sticky stage (44svh). */}
-          <div className="flex h-full flex-col justify-center px-6 pt-[44svh] md:hidden">
-            <div className="rounded-card bg-canvas/95 p-6 shadow-soft">
-              <p className="text-small font-semibold text-accent">Step {i + 1} of 4</p>
-              <h3 className="mt-2 font-display text-h3 font-semibold text-ink">{PROCESS_STEPS[i].label}</h3>
-              <p className="mt-3 measure text-body text-ink-soft">{PROCESS_STEPS[i].copy}</p>
-            </div>
-          </div>
-        </div>
+        />
       ))}
 
-      <div className="sticky top-20 h-[calc(100svh-5rem)] overflow-hidden">
-        <div className="grid h-full grid-rows-[44svh_1fr] md:grid-cols-[1fr_1.3fr] md:grid-rows-1">
-          <div className="relative order-2 hidden items-center px-6 md:order-1 md:flex md:px-0">
-            {PROCESS_STEPS.map((step, i) => (
-              <div
-                key={step.label}
-                className="absolute max-w-md transition-opacity duration-300"
-                style={{ opacity: activeStep === i ? 1 : 0, pointerEvents: activeStep === i ? "auto" : "none" }}
-              >
-                <p className="text-small font-semibold text-accent">Step {i + 1} of 4</p>
-                <h3 className="mt-2 font-display text-h2 font-semibold text-ink">{step.label}</h3>
-                <p className="mt-4 measure text-body-lg text-ink-soft">{step.copy}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="relative order-1 md:order-2">
-            <DotField dots={dots} step={activeStep} animated paused={!inView} />
-            {activeStep === 3 && (
-              <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
-                <Checkmark active={activeStep === 3} />
-                <span className="verify-label font-display text-h3 font-semibold text-accent">Cleared</span>
-              </div>
-            )}
-            <div
-              aria-hidden
-              className={`scan-line absolute left-0 h-[1.5px] w-full bg-accent ${activeStep === 0 ? "is-active" : ""}`}
-              style={{ top: "50%" }}
-            />
-          </div>
+      {/* The signature moment: the spore field fills the entire sticky
+          stage edge-to-edge (DotField's svg uses preserveAspectRatio
+          "slice" to cover, not letterbox). Step text overlays it with a
+          real page margin, never flush to the viewport edge. */}
+      <div
+        className="sticky top-20 h-[calc(100svh-5rem)] w-full overflow-hidden transition-colors duration-700"
+        style={{ backgroundColor: STAGE_BG[activeStep] }}
+      >
+        <div className="absolute inset-0">
+          <DotField dots={dots} step={activeStep} animated paused={!inView} />
         </div>
+
+        {/* Legibility scrim behind the text — fades out on Verify, when the
+            room is empty and the page should simply read as bright. */}
+        <div
+          aria-hidden
+          className="foursteps-scrim absolute inset-0 transition-opacity duration-700"
+          style={{ opacity: activeStep === 3 ? 0.35 : 1 }}
+        />
+
+        <div
+          aria-hidden
+          className={`scan-line absolute left-0 h-[1.5px] w-full bg-accent ${activeStep === 0 ? "is-active" : ""}`}
+          style={{ top: "42%" }}
+        />
+
+        <div className="container-page relative z-10 flex h-full flex-col justify-center">
+          {PROCESS_STEPS.map((step, i) => (
+            <div
+              key={step.label}
+              className="absolute max-w-2xl transition-opacity duration-300"
+              style={{ opacity: activeStep === i ? 1 : 0, pointerEvents: activeStep === i ? "auto" : "none" }}
+            >
+              <p className="text-small font-semibold text-accent md:text-body">
+                Step {i + 1} of 4 — {STEP_STATE_LABEL[i]}
+              </p>
+              <h3 className="mt-3 font-display text-[56px] font-semibold leading-[0.92] tracking-tight text-ink sm:text-[72px] lg:text-[128px]">
+                {step.label}
+              </h3>
+              <p className="mt-6 measure text-body-lg text-ink-soft">{step.copy}</p>
+            </div>
+          ))}
+        </div>
+
+        {activeStep === 3 && (
+          <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-4 md:items-end md:justify-center md:pr-[8vw] md:text-right">
+            <Checkmark active={activeStep === 3} />
+            <span className="verify-label font-display text-[56px] font-semibold leading-none text-accent sm:text-[72px]">
+              Cleared
+            </span>
+          </div>
+        )}
       </div>
     </div>
   );

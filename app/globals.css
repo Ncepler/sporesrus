@@ -196,7 +196,49 @@
 
 /* House cross-section (Every Space Is Different). */
 .zone-outline {
-  transition: stroke 200ms var(--ease-out), stroke-width 200ms var(--ease-out);
+  transition: stroke 200ms var(--ease-out), stroke-width 200ms var(--ease-out), fill 200ms var(--ease-out),
+    fill-opacity 200ms var(--ease-out);
+}
+
+/* Four Steps legibility scrim — Tailwind's /opacity modifier can't be
+   applied to the canvas-deep custom property directly, so this is written
+   by hand with color-mix instead of a bg-canvas-deep/80 utility. */
+.foursteps-scrim {
+  background: color-mix(in srgb, var(--canvas-deep) 86%, transparent);
+}
+
+@media (min-width: 768px) {
+  .foursteps-scrim {
+    background: linear-gradient(
+      to right,
+      color-mix(in srgb, var(--canvas-deep) 94%, transparent),
+      color-mix(in srgb, var(--canvas-deep) 40%, transparent) 55%,
+      transparent
+    );
+  }
+}
+
+/* Space photo panel blur crossfade — adapted from the Kopp "thumbnail
+   strip" effect (kp-ts-shot): every photo stays mounted, only `.is-on`
+   toggles, so switching rooms never hard-cuts. */
+.space-photo {
+  opacity: 0;
+  filter: blur(22px);
+  transform: scale(1.05);
+  transition: opacity 0.75s cubic-bezier(0.4, 0, 0.2, 1), filter 0.75s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.9s var(--ease-out);
+}
+
+.space-photo.is-on {
+  opacity: 1;
+  filter: blur(0);
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .space-photo {
+    transition-duration: 1ms;
+  }
 }
 
 .moisture-marker {
