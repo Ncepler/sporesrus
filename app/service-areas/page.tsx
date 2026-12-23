@@ -33,28 +33,30 @@ export default function ServiceAreasPage() {
           </p>
         </ScrollReveal>
 
-        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-16 divide-y divide-line border-y border-line">
           {SERVICE_AREAS.map((area, i) => (
-            <ScrollReveal key={area.region} delayMs={i * 75}>
-              <div className="h-full rounded-card border border-line bg-canvas-deep p-6 shadow-soft">
-                <h2 className="font-display text-h3 font-semibold text-ink">{area.region}</h2>
-                {area.areas.length > 0 ? (
-                  <ul className="mt-3 space-y-1 text-body text-ink-soft">
-                    {area.areas.map((a) => (
-                      <li key={a}>{a}</li>
-                    ))}
-                  </ul>
-                ) : (
-                  <p className="mt-3 text-body text-ink-soft">{area.note}</p>
-                )}
-              </div>
+            <ScrollReveal
+              key={area.region}
+              delayMs={i * 60}
+              className="grid gap-2 py-8 sm:grid-cols-[1fr_2fr] sm:items-baseline sm:gap-10"
+            >
+              <h2 className="font-display text-h3 font-semibold text-ink">{area.region}</h2>
+              {area.areas.length > 0 ? (
+                <ul className="flex flex-wrap gap-x-8 gap-y-1 text-body text-ink-soft">
+                  {area.areas.map((a) => (
+                    <li key={a}>{a}</li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="text-body text-ink-soft">{area.note}</p>
+              )}
             </ScrollReveal>
           ))}
         </div>
 
         <ScrollReveal
           data-closing-cta
-          className="mt-16 flex flex-col items-start gap-6 rounded-card border border-line bg-canvas-deep p-10 shadow-soft md:flex-row md:items-center md:justify-between"
+          className="mt-20 flex flex-col items-start gap-6 border-t border-line pt-10 md:flex-row md:items-center md:justify-between"
         >
           <p className="max-w-xl font-display text-h3 font-semibold text-ink">
             Not sure if your address is covered? A quick call will tell you.

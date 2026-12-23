@@ -34,42 +34,43 @@ export default function MoldInspectionTestingPage() {
           </p>
         </ScrollReveal>
 
-        <ScrollReveal
-          delayMs={100}
-          className="mt-16 overflow-hidden rounded-card border border-line bg-canvas-deep shadow-soft"
-        >
-          <div className="divide-y divide-line">
-            <div className="grid gap-3 p-8 sm:grid-cols-[auto,1fr] sm:items-start sm:gap-8 sm:p-10">
-              <span className="font-display text-h2 font-semibold text-accent">01</span>
-              <div>
-                <h2 className="font-display text-h3 font-semibold text-ink">
-                  What an Inspection Covers
-                </h2>
-                <p className="mt-3 measure text-body text-ink-soft">
-                  A full visual assessment of the property, moisture readings in areas prone to
-                  growth, air and/or surface sampling where warranted, and a written report
-                  explaining exactly what we found.
-                </p>
-              </div>
+        <div className="mt-20 divide-y divide-line border-y border-line">
+          <ScrollReveal
+            delayMs={100}
+            className="grid gap-3 py-12 sm:grid-cols-[auto,1fr] sm:items-start sm:gap-10"
+          >
+            <span className="font-display text-h2 font-semibold text-accent">01</span>
+            <div>
+              <h2 className="font-display text-h3 font-semibold text-ink">
+                What an Inspection Covers
+              </h2>
+              <p className="mt-3 measure text-body text-ink-soft">
+                A full visual assessment of the property, moisture readings in areas prone to
+                growth, air and/or surface sampling where warranted, and a written report
+                explaining exactly what we found.
+              </p>
             </div>
-            <div className="grid gap-3 p-8 sm:grid-cols-[auto,1fr] sm:items-start sm:gap-8 sm:p-10">
-              <span className="font-display text-h2 font-semibold text-accent">02</span>
-              <div>
-                <h2 className="font-display text-h3 font-semibold text-ink">What Happens After</h2>
-                <p className="mt-3 measure text-body text-ink-soft">
-                  If there&apos;s no significant mold present, you&apos;ll know that too — we&apos;re
-                  not going to recommend remediation you don&apos;t need. If there is, the report
-                  becomes the basis for a clear, specific remediation plan.
-                </p>
-              </div>
+          </ScrollReveal>
+          <ScrollReveal
+            delayMs={150}
+            className="grid gap-3 py-12 sm:grid-cols-[auto,1fr] sm:items-start sm:gap-10"
+          >
+            <span className="font-display text-h2 font-semibold text-accent">02</span>
+            <div>
+              <h2 className="font-display text-h3 font-semibold text-ink">What Happens After</h2>
+              <p className="mt-3 measure text-body text-ink-soft">
+                If there&apos;s no significant mold present, you&apos;ll know that too — we&apos;re
+                not going to recommend remediation you don&apos;t need. If there is, the report
+                becomes the basis for a clear, specific remediation plan.
+              </p>
             </div>
-          </div>
-        </ScrollReveal>
+          </ScrollReveal>
+        </div>
 
         <ScrollReveal
           data-closing-cta
-          delayMs={150}
-          className="mt-16 flex flex-col items-start gap-6 rounded-card border border-line bg-canvas-deep p-10 shadow-soft md:flex-row md:items-center md:justify-between"
+          delayMs={200}
+          className="mt-20 flex flex-col items-start gap-6 border-t border-line pt-10 md:flex-row md:items-center md:justify-between"
         >
           <p className="max-w-xl font-display text-h3 font-semibold text-ink">
             Get a clear answer before you commit to anything.

@@ -3,6 +3,7 @@ import CallButton from "@/components/ui/CallButton";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import FaqAccordion, { type FaqEntry } from "@/components/ui/FaqAccordion";
 import JobTypeGrid from "@/components/ui/JobTypeGrid";
+import SpacePhoto from "@/components/ui/SpacePhoto";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
 
 export const metadata: Metadata = {
@@ -11,6 +12,12 @@ export const metadata: Metadata = {
     "Bathroom mold often returns after cleaning because the moisture source or ventilation issue behind it was never addressed. We remove it at the source and identify what's letting it come back.",
   alternates: { canonical: "/bathroom-mold-removal" },
 };
+
+const MOISTURE_SOURCES = [
+  "Shower and tub areas, where water and steam contact the same surfaces daily.",
+  "Sink and toilet plumbing connections, where a slow leak can go unnoticed behind a wall or under a vanity.",
+  "Ventilation that isn't clearing humidity fast enough after use, leaving surfaces damp long after the room should be dry.",
+];
 
 const FAQ_ITEMS: FaqEntry[] = [
   {
@@ -43,7 +50,7 @@ export default function BathroomMoldRemovalPage() {
         }}
       />
 
-      <ScrollReveal className="grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:items-start">
+      <ScrollReveal className="grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-center">
         <div>
           <h1 className="max-w-xl font-display text-h1 font-semibold text-ink">
             Bathroom Mold Removal
@@ -60,23 +67,23 @@ export default function BathroomMoldRemovalPage() {
             <CallButton />
           </div>
         </div>
+        <SpacePhoto
+          label="Bathroom"
+          note="a real bathroom job — grout, caulking, or vanity area opened up for remediation, crew in PPE"
+        />
+      </ScrollReveal>
 
-        <div className="rounded-card border border-line bg-canvas-deep p-8 shadow-soft">
-          <h2 className="font-display text-h3 font-semibold text-ink">
-            Where Bathroom Moisture Comes From
-          </h2>
-          <ul className="mt-4 space-y-3 text-body text-ink-soft">
-            <li>Shower and tub areas, where water and steam contact the same surfaces daily.</li>
-            <li>
-              Sink and toilet plumbing connections, where a slow leak can go unnoticed behind a
-              wall or under a vanity.
+      <ScrollReveal delayMs={100} className="mt-20 border-t border-line pt-14">
+        <h2 className="font-display text-h3 font-semibold text-ink">
+          Where Bathroom Moisture Comes From
+        </h2>
+        <ul className="mt-5 divide-y divide-line border-y border-line">
+          {MOISTURE_SOURCES.map((source) => (
+            <li key={source} className="py-5 font-display text-h3 font-medium leading-snug text-ink">
+              {source}
             </li>
-            <li>
-              Ventilation that isn&apos;t clearing humidity fast enough after use, leaving
-              surfaces damp long after the room should be dry.
-            </li>
-          </ul>
-        </div>
+          ))}
+        </ul>
       </ScrollReveal>
 
       <ScrollReveal delayMs={100} className="mt-16 border-l-4 border-accent pl-6">
@@ -86,7 +93,7 @@ export default function BathroomMoldRemovalPage() {
         </p>
       </ScrollReveal>
 
-      <ScrollReveal delayMs={150} className="mt-16 grid gap-10 md:grid-cols-2">
+      <ScrollReveal delayMs={150} className="mt-16 grid gap-10 border-t border-line pt-14 md:grid-cols-2">
         <div>
           <h2 className="font-display text-h3 font-semibold text-ink">What We Look At</h2>
           <p className="mt-3 text-body text-ink-soft">
@@ -107,14 +114,14 @@ export default function BathroomMoldRemovalPage() {
         </div>
       </ScrollReveal>
 
-      <ScrollReveal delayMs={200} className="mt-16 max-w-2xl">
+      <ScrollReveal delayMs={200} className="mt-20 max-w-2xl">
         <h2 className="font-display text-h2 font-semibold text-ink">Common Questions</h2>
         <div className="mt-6">
           <FaqAccordion items={FAQ_ITEMS} />
         </div>
       </ScrollReveal>
 
-      <ScrollReveal delayMs={250} className="mt-16 max-w-2xl">
+      <ScrollReveal delayMs={250} className="mt-16 max-w-2xl border-t border-line pt-14">
         <h2 className="font-display text-h3 font-semibold text-ink">Keeping It From Coming Back</h2>
         <p className="mt-3 measure text-body text-ink-soft">
           The habits that keep bathroom mold from returning are mostly about giving the room a
@@ -136,7 +143,7 @@ export default function BathroomMoldRemovalPage() {
       <ScrollReveal
         data-closing-cta
         delayMs={350}
-        className="mt-16 flex flex-col items-start gap-6 rounded-card border border-line bg-canvas-deep p-10 shadow-soft md:flex-row md:items-center md:justify-between"
+        className="mt-20 flex flex-col items-start gap-6 border-t border-line pt-10 md:flex-row md:items-center md:justify-between"
       >
         <p className="max-w-xl font-display text-h3 font-semibold text-ink">
           Still finding mold after cleaning it yourself? An inspection tells you why.

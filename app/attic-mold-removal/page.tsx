@@ -3,6 +3,7 @@ import CallButton from "@/components/ui/CallButton";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import FaqAccordion, { type FaqEntry } from "@/components/ui/FaqAccordion";
 import JobTypeGrid from "@/components/ui/JobTypeGrid";
+import SpacePhoto from "@/components/ui/SpacePhoto";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
 
 export const metadata: Metadata = {
@@ -11,6 +12,13 @@ export const metadata: Metadata = {
     "Attic mold removal that addresses the roof leak, ventilation, or moisture-holding insulation driving it, so the fix actually holds.",
   alternates: { canonical: "/attic-mold-removal" },
 };
+
+const SIGNS = [
+  "Staining or discoloration on the roof deck or rafters",
+  "Insulation that feels damp or compressed to the touch",
+  "A musty smell noticeable only from the attic access",
+  "Ventilation that feels blocked or barely moves air",
+];
 
 const FAQ_ITEMS: FaqEntry[] = [
   {
@@ -43,43 +51,61 @@ export default function AtticMoldRemovalPage() {
         }}
       />
 
-      <ScrollReveal>
-        <h1 className="max-w-3xl font-display text-h1 font-semibold text-ink">
-          Attic Mold Removal
-        </h1>
-        <p className="mt-6 measure text-body-lg text-ink-soft">
-          Attic mold usually traces back to one of three things: a roof leak that&apos;s gone
-          unnoticed, ventilation that isn&apos;t moving air the way it should, or insulation
-          holding onto moisture it shouldn&apos;t. Unlike a basement, an attic is easy to ignore —
-          a problem can spread for months before anyone sees it. We remove the mold and address
-          whichever of those is actually driving it, so the fix holds.
-        </p>
-        <div className="mt-8">
-          <CallButton />
+      <ScrollReveal className="grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-center">
+        <div>
+          <h1 className="max-w-xl font-display text-h1 font-semibold text-ink">
+            Attic Mold Removal
+          </h1>
+          <p className="mt-6 measure text-body-lg text-ink-soft">
+            Attic mold usually traces back to one of three things: a roof leak that&apos;s gone
+            unnoticed, ventilation that isn&apos;t moving air the way it should, or insulation
+            holding onto moisture it shouldn&apos;t. Unlike a basement, an attic is easy to ignore —
+            a problem can spread for months before anyone sees it. We remove the mold and address
+            whichever of those is actually driving it, so the fix holds.
+          </p>
+          <div className="mt-8">
+            <CallButton />
+          </div>
         </div>
+        <SpacePhoto
+          label="Attic"
+          note="a real attic job — rafters and roof deck exposed, crew in PPE working near insulation"
+        />
       </ScrollReveal>
 
-      <ScrollReveal className="mt-14">
+      <ScrollReveal className="mt-16 border-t border-line pt-14">
         <blockquote className="measure border-l-4 border-accent pl-6 font-display text-h3 font-semibold leading-snug text-ink">
           A roof leak doesn&apos;t have to be dramatic to cause a mold problem. A small, slow one
           that&apos;s gone unnoticed for months is more common up here than a sudden, obvious one.
         </blockquote>
       </ScrollReveal>
 
-      <ScrollReveal className="mt-16">
-        <h2 className="font-display text-h2 font-semibold text-ink">
-          Where the Moisture Comes From
-        </h2>
-        <p className="mt-3 measure text-body text-ink-soft">
-          Roof leaks are the most common source, and they&apos;re not always where the water shows
-          up — moisture can travel along a rafter before it reaches a ceiling stain. Poor
-          ventilation is another frequent cause, since warm, moist air needs somewhere to go;
-          without it, that air condenses against the roof deck instead. Insulation that&apos;s
-          absorbed moisture from either source holds onto it long after the cause is gone.
-        </p>
+      <ScrollReveal className="mt-16 grid gap-10 md:grid-cols-5">
+        <div className="md:col-span-3">
+          <h2 className="font-display text-h2 font-semibold text-ink">
+            Where the Moisture Comes From
+          </h2>
+          <p className="mt-3 measure text-body text-ink-soft">
+            Roof leaks are the most common source, and they&apos;re not always where the water shows
+            up — moisture can travel along a rafter before it reaches a ceiling stain. Poor
+            ventilation is another frequent cause, since warm, moist air needs somewhere to go;
+            without it, that air condenses against the roof deck instead. Insulation that&apos;s
+            absorbed moisture from either source holds onto it long after the cause is gone.
+          </p>
+        </div>
+        <div className="md:col-span-2">
+          <h3 className="font-display text-h3 font-semibold text-ink">Signs Worth Noting</h3>
+          <ul className="mt-4 divide-y divide-line border-y border-line">
+            {SIGNS.map((sign) => (
+              <li key={sign} className="py-4 font-display text-h3 font-medium leading-snug text-ink">
+                {sign}
+              </li>
+            ))}
+          </ul>
+        </div>
       </ScrollReveal>
 
-      <ScrollReveal className="mt-12">
+      <ScrollReveal className="mt-16 border-t border-line pt-14">
         <h2 className="font-display text-h2 font-semibold text-ink">
           What We Look At During an Attic Inspection
         </h2>
@@ -91,8 +117,8 @@ export default function AtticMoldRemovalPage() {
         </p>
       </ScrollReveal>
 
-      <ScrollReveal className="mt-12">
-        <div className="rounded-card border border-line bg-canvas-deep p-8 shadow-soft">
+      <ScrollReveal className="mt-14">
+        <div className="border-l-4 border-accent pl-6">
           <h2 className="font-display text-h2 font-semibold text-ink">
             Containment Above the Living Space
           </h2>
@@ -104,7 +130,7 @@ export default function AtticMoldRemovalPage() {
         </div>
       </ScrollReveal>
 
-      <ScrollReveal className="mt-12">
+      <ScrollReveal className="mt-14 border-t border-line pt-14">
         <h2 className="font-display text-h2 font-semibold text-ink">Prevention</h2>
         <p className="mt-3 measure text-body text-ink-soft">
           Most attic mold prevention comes down to keeping moisture from building up in the first
@@ -113,14 +139,14 @@ export default function AtticMoldRemovalPage() {
         </p>
       </ScrollReveal>
 
-      <ScrollReveal className="mt-16">
+      <ScrollReveal className="mt-20">
         <h2 className="font-display text-h2 font-semibold text-ink">Attic Mold Questions</h2>
         <div className="mt-6">
           <FaqAccordion items={FAQ_ITEMS} />
         </div>
       </ScrollReveal>
 
-      <ScrollReveal className="mt-16">
+      <ScrollReveal className="mt-20">
         <h2 className="font-display text-h2 font-semibold text-ink">Related Spaces</h2>
         <div className="mt-6">
           <JobTypeGrid exclude="attic-mold-removal" />
@@ -129,7 +155,7 @@ export default function AtticMoldRemovalPage() {
 
       <ScrollReveal
         data-closing-cta
-        className="mt-16 flex flex-col items-start gap-6 rounded-card border border-line bg-canvas-deep p-10 shadow-soft md:flex-row md:items-center md:justify-between"
+        className="mt-20 flex flex-col items-start gap-6 border-t border-line pt-10 md:flex-row md:items-center md:justify-between"
       >
         <p className="max-w-xl font-display text-h3 font-semibold text-ink">
           Not sure how far it&apos;s spread? An inspection gives you a straight answer.

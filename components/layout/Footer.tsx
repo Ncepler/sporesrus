@@ -9,14 +9,16 @@ import Reviews from "@/components/ui/Reviews";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-line bg-canvas-deep">
-      <div className="container-page grid gap-10 py-16 md:grid-cols-4">
+    <footer className="border-t border-line">
+      <div className="container-page grid gap-12 py-20 md:grid-cols-4 md:gap-10">
         <div className="md:col-span-1">
           <p className="font-display text-h3 font-semibold text-ink">{SITE_NAME}</p>
-          <p className="mt-3 text-body text-ink-soft">
+          <p className="mt-3 measure text-body text-ink-soft">
             Mold inspection, remediation, and prevention — done thoroughly, start to finish.
           </p>
-          <Reviews />
+          <div className="mt-4">
+            <Reviews />
+          </div>
         </div>
 
         <div>

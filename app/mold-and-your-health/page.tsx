@@ -73,7 +73,7 @@ export default function MoldAndYourHealthPage() {
       <ScrollReveal
         data-closing-cta
         delayMs={250}
-        className="mt-16 flex flex-col items-start gap-6 rounded-card border border-line bg-canvas-deep p-10 shadow-soft md:flex-row md:items-center md:justify-between"
+        className="mt-16 flex flex-col items-start gap-6 border-t border-line pt-10 md:flex-row md:items-center md:justify-between"
       >
         <p className="max-w-xl font-display text-h3 font-semibold text-ink">
           Not sure what you&apos;re dealing with? An inspection gives you a straight answer.

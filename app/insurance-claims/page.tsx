@@ -35,11 +35,11 @@ export default function InsuranceClaimsPage() {
 
         <ScrollReveal
           delayMs={100}
-          className="mt-14 flex flex-col gap-6 rounded-card border border-line bg-canvas-deep p-8 shadow-soft sm:flex-row sm:items-start sm:gap-8 sm:p-10"
+          className="mt-16 flex flex-col gap-6 border-y border-line py-12 sm:flex-row sm:items-start sm:gap-10"
         >
           <span
             aria-hidden
-            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-line bg-canvas text-accent"
+            className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-line text-accent"
           >
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
               <path
@@ -69,7 +69,7 @@ export default function InsuranceClaimsPage() {
         <ScrollReveal
           data-closing-cta
           delayMs={150}
-          className="mt-16 flex flex-col items-start gap-6 rounded-card border border-line bg-canvas-deep p-10 shadow-soft md:flex-row md:items-center md:justify-between"
+          className="mt-20 flex flex-col items-start gap-6 border-t border-line pt-10 md:flex-row md:items-center md:justify-between"
         >
           <p className="max-w-xl font-display text-h3 font-semibold text-ink">
             Wondering if your situation qualifies?

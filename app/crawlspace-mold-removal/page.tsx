@@ -3,6 +3,7 @@ import CallButton from "@/components/ui/CallButton";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import FaqAccordion, { type FaqEntry } from "@/components/ui/FaqAccordion";
 import JobTypeGrid from "@/components/ui/JobTypeGrid";
+import SpacePhoto from "@/components/ui/SpacePhoto";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
 
 export const metadata: Metadata = {
@@ -58,47 +59,51 @@ export default function CrawlspaceMoldRemovalPage() {
         }}
       />
 
-      <ScrollReveal>
-        <h1 className="max-w-3xl font-display text-h1 font-semibold text-ink">
-          Crawlspace Mold Removal
-        </h1>
-        <p className="mt-6 measure text-body-lg text-ink-soft">
-          Crawlspaces trap moisture more than almost any other part of a property, which makes
-          them one of the most common — and most overlooked — sources of a mold problem. Because a
-          crawlspace is rarely visited, growth here can spread for a long time before it&apos;s
-          noticed, often not until it&apos;s made its way upward through the flooring above. We
-          handle full crawlspace remediation, including the moisture behind it, so the problem
-          doesn&apos;t just move somewhere else in the house.
-        </p>
-        <div className="mt-8">
-          <CallButton />
+      <ScrollReveal className="grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-center">
+        <div>
+          <h1 className="max-w-xl font-display text-h1 font-semibold text-ink">
+            Crawlspace Mold Removal
+          </h1>
+          <p className="mt-6 measure text-body-lg text-ink-soft">
+            Crawlspaces trap moisture more than almost any other part of a property, which makes
+            them one of the most common — and most overlooked — sources of a mold problem. Because a
+            crawlspace is rarely visited, growth here can spread for a long time before it&apos;s
+            noticed, often not until it&apos;s made its way upward through the flooring above. We
+            handle full crawlspace remediation, including the moisture behind it, so the problem
+            doesn&apos;t just move somewhere else in the house.
+          </p>
+          <div className="mt-8">
+            <CallButton />
+          </div>
         </div>
+        <SpacePhoto
+          label="Crawlspace"
+          note="a real crawlspace job — vapor barrier and moisture control work underway, crew in PPE"
+        />
       </ScrollReveal>
 
-      <div className="mt-16">
+      <div className="mt-20 border-t border-line pt-14">
         <h2 className="font-display text-h2 font-semibold text-ink">
           Why Crawlspaces Are Different
         </h2>
-        <div className="mt-6 grid gap-6 sm:grid-cols-3">
+        <div className="mt-8 grid gap-10 sm:grid-cols-3">
           {FEATURES.map((feature, i) => (
             <ScrollReveal key={feature.title} delayMs={i * 60}>
-              <div className="h-full rounded-card border border-line bg-canvas-deep p-6 shadow-soft">
-                <h3 className="font-display text-h3 font-semibold text-ink">{feature.title}</h3>
-                <p className="mt-2 text-body text-ink-soft">{feature.body}</p>
-              </div>
+              <h3 className="font-display text-h3 font-semibold text-ink">{feature.title}</h3>
+              <p className="mt-2 text-body text-ink-soft">{feature.body}</p>
             </ScrollReveal>
           ))}
         </div>
       </div>
 
-      <ScrollReveal className="mt-16">
+      <ScrollReveal className="mt-20">
         <h2 className="font-display text-h2 font-semibold text-ink">Crawlspace Mold Questions</h2>
         <div className="mt-6">
           <FaqAccordion items={FAQ_ITEMS} />
         </div>
       </ScrollReveal>
 
-      <ScrollReveal className="mt-16">
+      <ScrollReveal className="mt-16 border-t border-line pt-14">
         <h2 className="font-display text-h2 font-semibold text-ink">
           Inspection and Containment, Below the House
         </h2>
@@ -116,7 +121,7 @@ export default function CrawlspaceMoldRemovalPage() {
         </p>
       </ScrollReveal>
 
-      <ScrollReveal className="mt-12">
+      <ScrollReveal className="mt-14 border-t border-line pt-14">
         <h2 className="font-display text-h2 font-semibold text-ink">Prevention</h2>
         <p className="mt-3 measure text-body text-ink-soft">
           Prevention in a crawlspace generally comes down to moisture control and airflow: keeping
@@ -125,7 +130,7 @@ export default function CrawlspaceMoldRemovalPage() {
         </p>
       </ScrollReveal>
 
-      <ScrollReveal className="mt-16">
+      <ScrollReveal className="mt-20">
         <h2 className="font-display text-h2 font-semibold text-ink">Related Spaces</h2>
         <div className="mt-6">
           <JobTypeGrid exclude="crawlspace-mold-removal" />
@@ -134,7 +139,7 @@ export default function CrawlspaceMoldRemovalPage() {
 
       <ScrollReveal
         data-closing-cta
-        className="mt-16 flex flex-col items-start gap-6 rounded-card border border-line bg-canvas-deep p-10 shadow-soft md:flex-row md:items-center md:justify-between"
+        className="mt-20 flex flex-col items-start gap-6 border-t border-line pt-10 md:flex-row md:items-center md:justify-between"
       >
         <p className="max-w-xl font-display text-h3 font-semibold text-ink">
           Not sure how far it&apos;s spread? An inspection gives you a straight answer.

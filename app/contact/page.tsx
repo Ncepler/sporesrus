@@ -12,30 +12,31 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="container-page section max-w-2xl">
-      <ScrollReveal>
-        <h1 className="font-display text-h1 font-semibold text-ink">Call Us</h1>
-        <p className="mt-6 measure text-body-lg text-ink-soft">
+    <div className="container-page section">
+      <ScrollReveal className="measure">
+        <h1 className="font-display text-h1 font-semibold text-ink">Get In Touch</h1>
+        <p className="mt-6 text-body-lg text-ink-soft">
           An inspection identifies the mold, its moisture source, and how far it&apos;s spread —
           the fastest way to get a straight answer is a call.
         </p>
       </ScrollReveal>
 
       {PHONE_SET ? (
-        <ScrollReveal delayMs={100} className="mt-12">
+        <ScrollReveal delayMs={100} className="mt-16 border-t border-line pt-16">
           <a
             href={PHONE_TEL!}
-            className="press-scale block font-display text-h1 font-semibold tabular-nums text-accent"
+            className="press-scale block text-center font-display font-semibold tabular-nums text-accent"
+            style={{ fontSize: "clamp(3rem, 11vw, 8.5rem)", lineHeight: 1 }}
           >
             {PHONE_DISPLAY}
           </a>
-          <div className="mt-8">
+          <div className="mt-10 flex justify-center">
             <CallButton size="lg" />
           </div>
         </ScrollReveal>
       ) : null}
 
-      <ScrollReveal delayMs={150} className="mt-12 border-t border-line pt-8">
+      <ScrollReveal delayMs={150} className="mt-16 border-t border-line pt-8">
         <p className="text-body text-ink-soft">Serving {SERVICE_AREA_SUMMARY}.</p>
       </ScrollReveal>
     </div>

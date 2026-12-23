@@ -25,13 +25,13 @@ export default function MoldRemediationPage() {
         </p>
       </ScrollReveal>
 
-      <div className="mt-14">
+      <div className="mt-20 border-t border-line pt-14">
         <FourSteps variant="static" />
       </div>
 
       <ScrollReveal
         data-closing-cta
-        className="mt-16 flex flex-col items-start gap-6 rounded-card border border-line bg-canvas-deep p-10 shadow-soft md:flex-row md:items-center md:justify-between"
+        className="mt-20 flex flex-col items-start gap-6 border-t border-line pt-10 md:flex-row md:items-center md:justify-between"
       >
         <p className="max-w-xl font-display text-h3 font-semibold text-ink">
           Ready to find out what you&apos;re dealing with?

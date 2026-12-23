@@ -3,6 +3,7 @@ import CallButton from "@/components/ui/CallButton";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import FaqAccordion, { type FaqEntry } from "@/components/ui/FaqAccordion";
 import JobTypeGrid from "@/components/ui/JobTypeGrid";
+import SpacePhoto from "@/components/ui/SpacePhoto";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
 
 export const metadata: Metadata = {
@@ -11,6 +12,13 @@ export const metadata: Metadata = {
     "Basement mold removal that starts with the moisture source — a foundation leak, poor drainage, or below-grade dampness — not just the mold itself.",
   alternates: { canonical: "/basement-mold-removal" },
 };
+
+const SIGNS = [
+  "A persistent musty odor near foundation walls",
+  "Discoloration or staining on framing or drywall",
+  "Visible growth in corners or near plumbing",
+  "Condensation or dampness that doesn't go away",
+];
 
 const FAQ_ITEMS: FaqEntry[] = [
   {
@@ -43,23 +51,29 @@ export default function BasementMoldRemovalPage() {
         }}
       />
 
-      <ScrollReveal>
-        <h1 className="max-w-3xl font-display text-h1 font-semibold text-ink">
-          Basement Mold Removal
-        </h1>
-        <p className="mt-6 measure text-body-lg text-ink-soft">
-          Basements are the most common place mold shows up, and it&apos;s rarely one dramatic
-          event that causes it. More often it&apos;s moisture that&apos;s gone unnoticed — a slow
-          foundation leak, poor drainage, or the natural dampness of being below grade. Treating
-          the surface without finding that source usually means the same spot comes back. We find
-          what&apos;s actually feeding it before we touch the mold, so the fix holds.
-        </p>
-        <div className="mt-8">
-          <CallButton />
+      <ScrollReveal className="grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-center">
+        <div>
+          <h1 className="max-w-xl font-display text-h1 font-semibold text-ink">
+            Basement Mold Removal
+          </h1>
+          <p className="mt-6 measure text-body-lg text-ink-soft">
+            Basements are the most common place mold shows up, and it&apos;s rarely one dramatic
+            event that causes it. More often it&apos;s moisture that&apos;s gone unnoticed — a slow
+            foundation leak, poor drainage, or the natural dampness of being below grade. Treating
+            the surface without finding that source usually means the same spot comes back. We find
+            what&apos;s actually feeding it before we touch the mold, so the fix holds.
+          </p>
+          <div className="mt-8">
+            <CallButton />
+          </div>
         </div>
+        <SpacePhoto
+          label="Basement"
+          note="a real basement job in progress — containment sheeting over a below-grade wall, crew in PPE"
+        />
       </ScrollReveal>
 
-      <div className="mt-16 grid gap-6 md:grid-cols-5">
+      <div className="mt-20 grid gap-10 border-t border-line pt-14 md:grid-cols-5">
         <ScrollReveal delayMs={100} className="md:col-span-3">
           <h2 className="font-display text-h2 font-semibold text-ink">Why It Shows Up Here</h2>
           <p className="mt-3 measure text-body text-ink-soft">
@@ -71,19 +85,18 @@ export default function BasementMoldRemovalPage() {
         </ScrollReveal>
 
         <ScrollReveal delayMs={150} className="md:col-span-2">
-          <div className="h-full rounded-card border border-line bg-canvas-deep p-8 shadow-soft">
-            <h3 className="font-display text-h3 font-semibold text-ink">Signs Worth Noting</h3>
-            <ul className="mt-4 space-y-3 text-body text-ink-soft">
-              <li>A persistent musty odor near foundation walls</li>
-              <li>Discoloration or staining on framing or drywall</li>
-              <li>Visible growth in corners or near plumbing</li>
-              <li>Condensation or dampness that doesn&apos;t go away</li>
-            </ul>
-          </div>
+          <h3 className="font-display text-h3 font-semibold text-ink">Signs Worth Noting</h3>
+          <ul className="mt-4 divide-y divide-line border-y border-line">
+            {SIGNS.map((sign) => (
+              <li key={sign} className="py-4 font-display text-h3 font-medium leading-snug text-ink">
+                {sign}
+              </li>
+            ))}
+          </ul>
         </ScrollReveal>
       </div>
 
-      <ScrollReveal className="mt-16">
+      <ScrollReveal className="mt-16 border-t border-line pt-14">
         <h2 className="font-display text-h2 font-semibold text-ink">
           What We Look At During a Basement Inspection
         </h2>
@@ -96,8 +109,8 @@ export default function BasementMoldRemovalPage() {
         </p>
       </ScrollReveal>
 
-      <ScrollReveal className="mt-12">
-        <div className="rounded-card border border-line bg-canvas-deep p-8 shadow-soft">
+      <ScrollReveal className="mt-14">
+        <div className="border-l-4 border-accent pl-6">
           <h2 className="font-display text-h2 font-semibold text-ink">
             Containment, Below Grade
           </h2>
@@ -110,7 +123,7 @@ export default function BasementMoldRemovalPage() {
         </div>
       </ScrollReveal>
 
-      <ScrollReveal className="mt-12">
+      <ScrollReveal className="mt-14 border-t border-line pt-14">
         <h2 className="font-display text-h2 font-semibold text-ink">
           Keeping It From Coming Back
         </h2>
@@ -122,14 +135,14 @@ export default function BasementMoldRemovalPage() {
         </p>
       </ScrollReveal>
 
-      <ScrollReveal className="mt-16">
+      <ScrollReveal className="mt-20">
         <h2 className="font-display text-h2 font-semibold text-ink">Basement Mold Questions</h2>
         <div className="mt-6">
           <FaqAccordion items={FAQ_ITEMS} />
         </div>
       </ScrollReveal>
 
-      <ScrollReveal className="mt-16">
+      <ScrollReveal className="mt-20">
         <h2 className="font-display text-h2 font-semibold text-ink">Related Spaces</h2>
         <div className="mt-6">
           <JobTypeGrid exclude="basement-mold-removal" />
@@ -138,7 +151,7 @@ export default function BasementMoldRemovalPage() {
 
       <ScrollReveal
         data-closing-cta
-        className="mt-16 flex flex-col items-start gap-6 rounded-card border border-line bg-canvas-deep p-10 shadow-soft md:flex-row md:items-center md:justify-between"
+        className="mt-20 flex flex-col items-start gap-6 border-t border-line pt-10 md:flex-row md:items-center md:justify-between"
       >
         <p className="max-w-xl font-display text-h3 font-semibold text-ink">
           Not sure how far it&apos;s spread? An inspection gives you a straight answer.

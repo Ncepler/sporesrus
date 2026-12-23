@@ -3,6 +3,7 @@ import CallButton from "@/components/ui/CallButton";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import FaqAccordion, { type FaqEntry } from "@/components/ui/FaqAccordion";
 import JobTypeGrid from "@/components/ui/JobTypeGrid";
+import SpacePhoto from "@/components/ui/SpacePhoto";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
 
 export const metadata: Metadata = {
@@ -79,36 +80,42 @@ export default function HvacMoldCleaningPage() {
         }}
       />
 
-      <ScrollReveal>
-        <h1 className="max-w-3xl font-display text-h1 font-semibold text-ink">
-          HVAC Mold Cleaning
-        </h1>
-        <p className="mt-6 measure text-body-lg text-ink-soft">
-          Mold in ductwork is one of the more serious versions of this problem, because an HVAC
-          system actively spreads spores through every room it services every time it runs.
-          Growth that starts in one section of duct or around the air handler doesn&apos;t stay
-          contained on its own — the system&apos;s job is to move air, and it moves whatever is
-          riding along in that air, too. We clean and treat affected ductwork and components
-          thoroughly, so the system stops being part of the problem.
-        </p>
-        <div className="mt-8">
-          <CallButton />
+      <ScrollReveal className="grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-center">
+        <div>
+          <h1 className="max-w-xl font-display text-h1 font-semibold text-ink">
+            HVAC Mold Cleaning
+          </h1>
+          <p className="mt-6 measure text-body-lg text-ink-soft">
+            Mold in ductwork is one of the more serious versions of this problem, because an HVAC
+            system actively spreads spores through every room it services every time it runs.
+            Growth that starts in one section of duct or around the air handler doesn&apos;t stay
+            contained on its own — the system&apos;s job is to move air, and it moves whatever is
+            riding along in that air, too. We clean and treat affected ductwork and components
+            thoroughly, so the system stops being part of the problem.
+          </p>
+          <div className="mt-8">
+            <CallButton />
+          </div>
         </div>
+        <SpacePhoto
+          label="HVAC"
+          note="a real HVAC job — ductwork or air handler opened up for cleaning and treatment, crew in PPE"
+        />
       </ScrollReveal>
 
-      <ScrollReveal delayMs={100} className="mt-16">
+      <ScrollReveal delayMs={100} className="mt-20 border-t border-line pt-14">
         <h2 className="font-display text-h2 font-semibold text-ink">Signs to Watch For</h2>
-        <div className="mt-6 grid gap-6 sm:grid-cols-3">
+        <ul className="mt-6 divide-y divide-line border-y border-line">
           {SIGNS.map((sign) => (
-            <div key={sign.label} className="rounded-card border border-line bg-canvas-deep p-6 shadow-soft">
+            <li key={sign.label} className="py-5">
               <h3 className="font-display text-h3 font-semibold text-ink">{sign.label}</h3>
               <p className="mt-2 text-body text-ink-soft">{sign.copy}</p>
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </ScrollReveal>
 
-      <ScrollReveal delayMs={150} className="mt-16">
+      <ScrollReveal delayMs={150} className="mt-16 border-t border-line pt-14">
         <h2 className="font-display text-h2 font-semibold text-ink">How We Approach an HVAC Job</h2>
         <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {APPROACH.map((item) => (
@@ -121,7 +128,7 @@ export default function HvacMoldCleaningPage() {
         </div>
       </ScrollReveal>
 
-      <ScrollReveal delayMs={200} className="mt-16 max-w-2xl rounded-card border border-line bg-canvas-deep p-8 shadow-soft">
+      <ScrollReveal delayMs={200} className="mt-16 max-w-2xl border-l-4 border-accent pl-6">
         <h2 className="font-display text-h3 font-semibold text-ink">Keeping Moisture Out of the System</h2>
         <p className="mt-3 text-body text-ink-soft">
           Because an HVAC system moves air through the whole property, keeping moisture out of it
@@ -132,7 +139,7 @@ export default function HvacMoldCleaningPage() {
         </p>
       </ScrollReveal>
 
-      <ScrollReveal delayMs={250} className="mt-16 max-w-2xl">
+      <ScrollReveal delayMs={250} className="mt-16 max-w-2xl border-t border-line pt-14">
         <h2 className="font-display text-h2 font-semibold text-ink">Common Questions</h2>
         <div className="mt-6">
           <FaqAccordion items={FAQ_ITEMS} />
@@ -149,7 +156,7 @@ export default function HvacMoldCleaningPage() {
       <ScrollReveal
         data-closing-cta
         delayMs={350}
-        className="mt-16 flex flex-col items-start gap-6 rounded-card border border-line bg-canvas-deep p-10 shadow-soft md:flex-row md:items-center md:justify-between"
+        className="mt-20 flex flex-col items-start gap-6 border-t border-line pt-10 md:flex-row md:items-center md:justify-between"
       >
         <p className="max-w-xl font-display text-h3 font-semibold text-ink">
           Wondering if it&apos;s spreading through your ductwork? An inspection gives you a
