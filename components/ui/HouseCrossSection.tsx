@@ -6,15 +6,35 @@ import { HOUSE_ZONES } from "@/lib/houseZones";
 
 const VIEWBOX = { w: 720, h: 520 };
 
-export default function HouseCrossSection() {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [animated, setAnimated] = useState(true);
+type HouseCrossSectionProps = {
+  /** Controlled room index — pass from a parent (SpaceShowcase) that also
+      drives a photo panel, so both controls select the same room. Falls
+      back to internal state when omitted. */
+  activeIndex?: number;
+  onSelect?: (index: number, opts?: { fromKeyboard?: boolean }) => void;
+  animated?: boolean;
+};
+
+export default function HouseCrossSection({
+  activeIndex: activeIndexProp,
+  onSelect,
+  animated: animatedProp,
+}: HouseCrossSectionProps = {}) {
+  const [internalIndex, setInternalIndex] = useState(0);
+  const [internalAnimated, setInternalAnimated] = useState(true);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+
+  const activeIndex = activeIndexProp ?? internalIndex;
+  const animated = animatedProp ?? internalAnimated;
   const active = HOUSE_ZONES[activeIndex];
 
   const select = (index: number, { fromKeyboard = false } = {}) => {
-    setAnimated(!fromKeyboard);
-    setActiveIndex(index);
+    if (onSelect) {
+      onSelect(index, { fromKeyboard });
+      return;
+    }
+    setInternalAnimated(!fromKeyboard);
+    setInternalIndex(index);
   };
 
   const onKeyDown = (e: React.KeyboardEvent) => {
@@ -111,7 +131,8 @@ export default function HouseCrossSection() {
               return (
                 <g
                   key={zone.id}
-                  fill="none"
+                  fill={isActive ? "var(--accent)" : "transparent"}
+                  fillOpacity={isActive ? 0.18 : 0}
                   stroke={isActive ? "var(--accent)" : "transparent"}
                   strokeWidth={isActive ? 2.5 : 0}
                   className="zone-outline"

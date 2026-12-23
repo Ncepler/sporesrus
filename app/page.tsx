@@ -3,9 +3,10 @@ import Link from "next/link";
 import Button from "@/components/ui/Button";
 import CallButton from "@/components/ui/CallButton";
 import FourSteps from "@/components/ui/FourSteps";
-import HouseCrossSection from "@/components/ui/HouseCrossSection";
+import SpaceShowcase from "@/components/ui/SpaceShowcase";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import ScrollVideoHero from "@/components/ui/ScrollVideoHero";
+import { PHONE_SET, PHONE_TEL, PHONE_DISPLAY } from "@/lib/phone";
 
 export const metadata: Metadata = {
   title: "Mold Inspection & Remediation in NYC and Long Island",
@@ -53,16 +54,17 @@ export default function HomePage() {
         }
       />
 
-      {/* Three commitments — text only, hairline dividers, no cards. */}
-      <section className="border-y border-line bg-canvas py-14">
-        <div className="container-page">
-          <ScrollReveal className="grid gap-8 sm:grid-cols-3 sm:divide-x sm:divide-line">
-            {COMMITMENTS.map((c) => (
-              <p key={c} className="measure text-body-lg text-ink-soft first:sm:pl-0 sm:px-8">
+      {/* Three commitments — one big statement at a time, revealed line by
+          line as the page scrolls past, not three small columns. */}
+      <section className="border-y border-line bg-canvas py-24 md:py-32">
+        <div className="container-page flex flex-col gap-10 md:gap-14">
+          {COMMITMENTS.map((c, i) => (
+            <ScrollReveal key={c} delayMs={i * 90}>
+              <p className="max-w-4xl font-display text-[clamp(1.75rem,4.2vw,3.25rem)] font-semibold leading-[1.1] text-ink">
                 {c}
               </p>
-            ))}
-          </ScrollReveal>
+            </ScrollReveal>
+          ))}
         </div>
       </section>
 
@@ -100,45 +102,70 @@ export default function HomePage() {
           </ScrollReveal>
 
           <div className="mt-12">
-            <HouseCrossSection />
+            <SpaceShowcase />
           </div>
         </div>
       </section>
 
-      {/* Insurance and health — large-type text links. */}
-      <section className="bg-canvas-deep py-16">
-        <div className="container-page grid gap-8 sm:grid-cols-2">
+      {/* Insurance and health — two full-width rows, huge type, one hairline
+          divider between them. No cards, no gray boxes. */}
+      <section className="bg-canvas">
+        <div className="container-page divide-y divide-line border-y border-line">
           <ScrollReveal>
-            <Link href="/insurance-claims" className="group block">
-              <span className="font-display text-h3 font-semibold text-ink transition-colors duration-150 group-hover:text-accent">
-                Is mold remediation covered by insurance?{" "}
-                <span aria-hidden className="inline-block transition-transform duration-150 group-hover:translate-x-1">
-                  →
-                </span>
+            <Link
+              href="/insurance-claims"
+              className="group flex flex-col gap-3 py-12 md:flex-row md:items-end md:justify-between md:gap-8 md:py-16"
+            >
+              <span className="font-display text-[clamp(1.75rem,4.4vw,3.5rem)] font-semibold leading-[1.05] text-ink transition-colors duration-150 group-hover:text-accent">
+                Is mold remediation covered by insurance?
+              </span>
+              <span
+                aria-hidden
+                className="flex shrink-0 items-center gap-2 text-small font-semibold text-accent transition-transform duration-150 group-hover:translate-x-1"
+              >
+                Read the straight answer →
               </span>
             </Link>
           </ScrollReveal>
           <ScrollReveal delayMs={80}>
-            <Link href="/mold-and-your-health" className="group block">
-              <span className="font-display text-h3 font-semibold text-ink transition-colors duration-150 group-hover:text-accent">
-                Mold and your health: what&apos;s actually known{" "}
-                <span aria-hidden className="inline-block transition-transform duration-150 group-hover:translate-x-1">
-                  →
-                </span>
+            <Link
+              href="/mold-and-your-health"
+              className="group flex flex-col gap-3 py-12 md:flex-row md:items-end md:justify-between md:gap-8 md:py-16"
+            >
+              <span className="font-display text-[clamp(1.75rem,4.4vw,3.5rem)] font-semibold leading-[1.05] text-ink transition-colors duration-150 group-hover:text-accent">
+                Mold and your health: what&apos;s actually known
+              </span>
+              <span
+                aria-hidden
+                className="flex shrink-0 items-center gap-2 text-small font-semibold text-accent transition-transform duration-150 group-hover:translate-x-1"
+              >
+                Read it straight →
               </span>
             </Link>
           </ScrollReveal>
         </div>
       </section>
 
-      {/* Closing call band */}
-      <section data-closing-cta className="section bg-canvas">
+      {/* Closing call band — the phone number at the largest size on the
+          page, set directly on solid accent green. No gray card. */}
+      <section data-closing-cta className="bg-accent py-20 md:py-28">
         <div className="container-page">
-          <ScrollReveal className="flex flex-col items-start gap-6 rounded-card border border-line bg-canvas-deep p-10 shadow-soft md:flex-row md:items-center md:justify-between">
-            <p className="max-w-xl font-display text-h3 font-semibold text-ink">
+          <ScrollReveal className="flex flex-col items-start gap-8">
+            <p className="max-w-2xl font-display text-h3 font-semibold text-on-accent">
               Not sure what you&apos;re dealing with? An inspection gives you a straight answer.
             </p>
-            <CallButton size="lg" showNumber />
+            {PHONE_SET ? (
+              <a
+                href={PHONE_TEL!}
+                className="press-scale font-display text-[clamp(2.75rem,8vw,6.5rem)] font-semibold leading-none tracking-tight text-on-accent underline decoration-on-accent/40 decoration-2 underline-offset-[10px] transition-opacity duration-150 hover:opacity-85"
+              >
+                {PHONE_DISPLAY}
+              </a>
+            ) : (
+              <span className="font-display text-[clamp(2.75rem,8vw,6.5rem)] font-semibold leading-none tracking-tight text-on-accent opacity-80">
+                [PHONE]
+              </span>
+            )}
           </ScrollReveal>
         </div>
       </section>
